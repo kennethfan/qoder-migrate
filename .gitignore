@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# migration output: database snapshots (hundreds of MB), backups, reports
+work/
+*-work/
+report*.json
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+.DS_Store
