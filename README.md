@@ -1,5 +1,7 @@
 # qoder-migrate
 
+English | [简体中文](README.zh-CN.md)
+
 Move chat history between two **Qoder Desktop** installs — for example from
 `Qoder CN` to the international `Qoder`, or back.
 
@@ -109,21 +111,9 @@ python3 tests/selfcheck.py
 use it to refresh the fixture after a Qoder upgrade, or to see what two builds diverged on
 when a table is skipped.
 
-## 中文说明
+## Documentation in other languages
 
-Qoder 与 Qoder CN 的账户与会话数据完全隔离，应用内的「导入」只支持 IDE / QoderWork /
-Codex / Cursor 等来源，不能把一个 Qoder Desktop 的会话搬到另一个。这个脚本直接把源端
-`main.sqlite` 里的会话、消息、文件改动记录、附件与搜索数据合并进目标端，并复制
-`~/.qoder*/projects` 下的 transcript 与附件文件，重启目标端后即可在侧栏看到历史会话。
-
-用法：先 `detect` 看两个安装位置，再 `dry` 在副本上演练（会打印逐会话消息数比对），
-确认无误后**完全退出目标端应用**再 `apply`。搜索索引不用手工拼：插入分段会触发 Qoder 自己的
-增量索引触发器，启动后自动补全。`apply` 前会把目标端三个数据库文件备份到
-`--workdir/backup-<时间戳>/`，可用 `restore` 原样回滚。
-
-注意：会话里的模型是源端的 BYOK 自定义模型 id，目标端没有同名配置时需要重新选模型
-（或用 `--model` 统一改写）；历史正文里仍会出现 `~/.qoder-cn` 之类源端路径，只影响阅读，
-不影响查看历史。凭据、账号、密钥类表一概不读不写。
+[简体中文](README.zh-CN.md)
 
 ## Licence
 
